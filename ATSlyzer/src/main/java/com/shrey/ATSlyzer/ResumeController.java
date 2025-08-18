@@ -8,6 +8,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/resume")
 public class ResumeController {
@@ -48,6 +52,15 @@ Resume for role: %s
         } catch (Exception e) {
             return ResponseEntity.status(500).body("Error: " + e.getMessage());
         }
+    }
+
+    @GetMapping("/health")
+    public Map<String, String> healthCheck() {
+        Map<String, String> status = new HashMap<>();
+        status.put("status", "UP");
+        status.put("service", "ATSlyzer Resume API");
+        status.put("time", LocalDateTime.now().toString());
+        return status;
     }
 
     private String extractTextFromPDF(MultipartFile file) throws Exception {
